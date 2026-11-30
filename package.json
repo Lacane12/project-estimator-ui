@@ -1,0 +1,25 @@
+{
+  "name": "project-estimator-ui",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "test": "node --test --experimental-test-coverage test/*.test.js",
+    "test:e2e": "playwright test",
+    "check": "node --check src/main.js && node --check src/api.js && node --check src/model.js",
+    "lint": "prettier --check .",
+    "format": "prettier --write ."
+  },
+  "devDependencies": {
+    "vite": "8.4.0",
+    "prettier": "3.10.1",
+    "@playwright/test": "1.65.1"
+  }
+}

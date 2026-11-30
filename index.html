@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Конструктор смет для SEO, GEO и Яндекс Директа"
+    />
+    <title>Смета проекта</title>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="./"
+        ><span class="brand-mark">С</span> Смета проекта</a
+      ><span class="lab">Лабораторная работа 7</span
+      ><a
+        href="https://lacane12.github.io/project-estimator/"
+        target="_blank"
+        rel="noreferrer"
+        >Документация API</a
+      >
+    </header>
+    <main>
+      <section class="intro">
+        <p class="eyebrow">SEO · GEO · ЯНДЕКС ДИРЕКТ</p>
+        <h1>От задачи до готовой сметы</h1>
+        <p>
+          Выберите услуги, задайте объём и сохраните расчёт для вашего проекта.
+        </p>
+      </section>
+      <section class="connection card" aria-labelledby="connection-title">
+        <div>
+          <h2 id="connection-title">Подключение к серверу</h2>
+          <p id="connection-status" role="status">
+            Укажите адрес запущенного сервера ЛР6.
+          </p>
+        </div>
+        <form id="connection-form">
+          <label for="server-url">Адрес сервера</label>
+          <div class="connect-fields">
+            <input
+              id="server-url"
+              name="serverUrl"
+              type="text"
+              inputmode="url"
+              placeholder="localhost:3000"
+              autocomplete="url"
+              required
+            /><button type="submit">Подключиться</button>
+          </div>
+          <p class="hint">
+            Адрес сохраняется в этом браузере. Для локального сервера разрешите
+            доступ к локальной сети, если браузер запросит его.
+          </p>
+        </form>
+      </section>
+      <p id="message" class="message" role="status" aria-live="polite"></p>
+      <div id="workspace" hidden>
+        <form id="estimate-form" class="workspace">
+          <section class="card editor">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">НОВАЯ СМЕТА</p>
+                <h2>Параметры проекта</h2>
+              </div>
+              <button id="clear-form" class="text-button" type="button">
+                Очистить
+              </button>
+            </div>
+            <label for="project-name">Название проекта</label
+            ><input
+              id="project-name"
+              name="projectName"
+              maxlength="120"
+              required
+              placeholder="Например, продвижение интернет-магазина"
+            />
+            <h3>Услуги и объём</h3>
+            <p class="hint">
+              Количество 0 исключает услугу из расчёта. Цены загружаются с
+              вашего сервера.
+            </p>
+            <div id="services"></div>
+          </section>
+          <aside class="card summary">
+            <p class="eyebrow">РАСЧЁТ ПРОЕКТА</p>
+            <h2>Ваша смета</h2>
+            <p id="selection">Выберите хотя бы одну услугу</p>
+            <label for="discount">Скидка, %</label
+            ><input
+              id="discount"
+              name="discountPercent"
+              type="number"
+              min="0"
+              max="100"
+              step="1"
+              required
+              value="0"
+            /><button type="submit" name="action" value="preview">
+              Рассчитать</button
+            ><button type="submit" name="action" value="save" class="secondary">
+              Сохранить смету
+            </button>
+            <div id="result" hidden>
+              <div id="result-lines"></div>
+              <dl>
+                <div>
+                  <dt>Стоимость услуг</dt>
+                  <dd id="subtotal"></dd>
+                </div>
+                <div>
+                  <dt>Скидка</dt>
+                  <dd id="discount-total"></dd>
+                </div>
+                <div class="grand-total">
+                  <dt>Итого</dt>
+                  <dd id="total"></dd>
+                </div>
+              </dl>
+            </div>
+            <p class="hint">
+              Сумму рассчитывает сервер. Цены демонстрационные, без НДС и
+              рекламного бюджета.
+            </p>
+          </aside>
+        </form>
+        <section class="card saved-section">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">ИСТОРИЯ ПРОЕКТОВ</p>
+              <h2>Сохранённые сметы</h2>
+            </div>
+            <button id="refresh" class="secondary" type="button">
+              Обновить
+            </button>
+          </div>
+          <div id="saved"></div>
+        </section>
+      </div>
+      <footer>
+        ЛР7 · Клиент серверного конструктора смет ·
+        <a
+          href="https://github.com/Lacane12/project-estimator-ui"
+          target="_blank"
+          rel="noreferrer"
+          >Исходный код</a
+        >
+      </footer>
+    </main>
+    <dialog id="details">
+      <div class="section-heading">
+        <h2 id="details-title">Смета</h2>
+        <button id="close-details" type="button" class="secondary">
+          Закрыть
+        </button>
+      </div>
+      <div id="details-content"></div>
+    </dialog>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
